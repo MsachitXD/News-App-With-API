@@ -1,5 +1,15 @@
-<p align="center">
-  <img src="Screenshots/icon.svg" width="120" alt="Top Story app icon">
+<img width="1024" height="1024" alt="icon" src="https://github.com/user-attachments/assets/a9013af3-722b-4c03-9a95-b849ee2196a5" /><p align="center">
+  ![Uploading ico<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect x="0" y="0" width="1024" height="1024" rx="228" fill="#E24B4A"/>
+  <rect x="232" y="232" width="560" height="560" rx="56" fill="#FFFFFF"/>
+  <rect x="312" y="312" width="400" height="88" rx="20" fill="#E24B4A"/>
+  <rect x="312" y="456" width="176" height="176" rx="20" fill="#F09595"/>
+  <rect x="528" y="464" width="184" height="40" rx="20" fill="#B4B2A9"/>
+  <rect x="528" y="544" width="184" height="40" rx="20" fill="#B4B2A9"/>
+  <rect x="312" y="680" width="400" height="40" rx="20" fill="#B4B2A9"/>
+</svg>
+n.svg…]()
+
 </p>
 
 <h1 align="center">Top Story</h1>
