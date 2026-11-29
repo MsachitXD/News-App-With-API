@@ -52,7 +52,7 @@ struct ArticleDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                     
-                    if let content = article.content {
+                    if let content = article.cleanContent {
                         Text(content)
                             .font(.body)
                     }
@@ -69,11 +69,18 @@ struct ArticleDetailView: View {
             }
         }
         .ignoresSafeArea(edges: .top)
-        .toolbar{
+        .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 BookmarkButton(article: article)
+            }
+
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+
+            ToolbarItem(placement: .topBarTrailing) {
                 if let url = URL(string: article.url) {
-                    ShareLink(item: url)
+                    ShareLink(item: url, subject: Text(article.title)) {
+                        Image(systemName: "square.and.arrow.up")
+                    }
                 }
             }
         }

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct Shimmer: ViewModifier {
     @State private var move = false
+    @Environment(\.colorScheme) private var colorScheme
     
     func body(content: Content) -> some View {
         content

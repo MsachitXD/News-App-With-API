@@ -21,7 +21,7 @@ struct RegionPicker: View {
                     }
                 } label: {
                     VStack(spacing: 0) {
-                        Label(region.rawValue, systemImage: region.icon)
+                        Label(region.title, systemImage: region.icon)
                             .font(.headline)
                             .foregroundStyle(selected == region ? .primary : .secondary)
                         

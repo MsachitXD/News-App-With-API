@@ -12,12 +12,12 @@ final class NewsService {
     static let shared = NewsService()
     private init() {}
     
-    func fetchHeadlines(region: NewsRegion, category: String? = nil, page: Int = 1) async throws-> [Article] {
+    func fetchHeadlines(region: NewsRegion, category: String? = nil, page: Int = 1, language: String = "en") async throws-> [Article] {
         
         var components = URLComponents(string: "\(Constants.baseURL)/top-headlines")
         
         var params = [
-            URLQueryItem(name: "lang", value: "en"),
+            URLQueryItem(name: "lang", value: language),
             URLQueryItem(name: "max", value: "10"),
             URLQueryItem(name: "page", value: "\(page)"),
             URLQueryItem(name: "apikey", value: Constants.apiKey)
@@ -37,11 +37,11 @@ final class NewsService {
         return try await fetchArticles(from: url)
     }
     
-    func search(query: String) async throws -> [Article] {
+    func search(query: String, language: String = "en") async throws -> [Article] {
             var components = URLComponents(string: "\(Constants.baseURL)/search")
             components?.queryItems = [
                 URLQueryItem(name: "q", value: query),
-                URLQueryItem(name: "lang", value: "en"),
+                URLQueryItem(name: "lang", value: language),
                 URLQueryItem(name: "max", value: "10"),
                 URLQueryItem(name: "apikey", value: Constants.apiKey)
             ]

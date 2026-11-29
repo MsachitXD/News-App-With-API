@@ -5,15 +5,24 @@
 //  Created by Sachit Mittal on 26/11/26.
 //
 
-import Foundation
+import SwiftUI
 
 enum NewsCategory: String, CaseIterable, Identifiable {
     case business, technology, entertainment, sports, science, health
 
     var id: Self { self }
 
-    var title: String { rawValue.capitalized }
-
+    var title: LocalizedStringKey {
+            switch self {
+            case .business:      "Business"
+            case .technology:    "Technology"
+            case .entertainment: "Entertainment"
+            case .sports:        "Sports"
+            case .science:       "Science"
+            case .health:        "Health"
+            }
+        }
+    
     var icon: String {
         switch self {
         case .business:      "briefcase.fill"

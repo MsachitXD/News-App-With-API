@@ -30,7 +30,8 @@ final class SearchViewModel {
         if Task.isCancelled { return }
         
         do {
-            results = try await NewsService.shared.search(query: text)
+            let lang = UserDefaults.standard.string(forKey: "newsLanguage") ?? "en"
+            results = try await NewsService.shared.search(query: text, language: lang)
         } catch {
             if Task.isCancelled { return }
             results = []

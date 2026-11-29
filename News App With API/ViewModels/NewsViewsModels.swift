@@ -25,8 +25,15 @@ final class NewsViewsModels {
     private let pageSize = 10
     private let maxPages = 5
     
+    var language: NewsLanguage =
+        NewsLanguage(rawValue: UserDefaults.standard.string(forKey: "newsLanguage") ?? "en") ?? .english {
+        didSet {
+            UserDefaults.standard.set(language.rawValue, forKey: "newsLanguage")
+        }
+    }
+    
     var feedID: String {
-        "\(selectedRegion.rawValue)-\(selectedCategory?.rawValue ?? "top")"
+        "\(selectedRegion.rawValue)-\(selectedCategory?.rawValue ?? "top")-\(language.rawValue)"
     }
     
     func loadNews(showSkeleton: Bool = true) async {
@@ -38,14 +45,15 @@ final class NewsViewsModels {
             let result = try await NewsService.shared.fetchHeadlines(
                 region: selectedRegion,
                 category: selectedCategory?.rawValue,
-                page: 1
+                page: 1,
+                language: language.rawValue
             )
             articles = result
             currentPage = 1
             canLoadMore = result.count == pageSize
         } catch {
             if Task.isCancelled { return }
-            errorMessage = "Couldn't load news. Try again"
+            errorMessage = String(localized: "Couldn't load news. Try again.")
         }
     }
     
@@ -61,7 +69,8 @@ final class NewsViewsModels {
             let result = try await NewsService.shared.fetchHeadlines(
                 region: selectedRegion,
                 category: selectedCategory?.rawValue,
-                page: nextPage
+                page: nextPage,
+                language: language.rawValue
             )
             
             let newOnes = result.filter { new in

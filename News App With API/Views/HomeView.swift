@@ -40,9 +40,27 @@ struct HomeView: View {
                             .foregroundStyle(.primary)
                             .padding(.leading, 8)
                     }
+                    
+                    Menu {
+                        Picker("Language", selection: $viewModel.language) {
+                            ForEach(NewsLanguage.allCases) { lang in
+                                Text(lang.title).tag(lang)
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                                Image(systemName: "character.bubble")
+                                Text(viewModel.language == .hindi ? "हि" : "EN")
+                                    .font(.caption.bold())
+                            }
+                            .font(.title3.bold())
+                            .foregroundStyle(.primary)
+                            .padding(.leading, 8)
+                    }
                 }
                 .padding(.horizontal)
                 .padding(.top, 8)
+                .tint(.primary)
                 
                 RegionPicker(selected: $viewModel.selectedRegion)
                     .padding(.horizontal)
@@ -121,6 +139,13 @@ struct HomeView: View {
     }
 }
 
-#Preview {
+#Preview("English") {
     HomeView()
+        .modelContainer(for: BookmarkedArticle.self, inMemory: true)
+}
+
+#Preview("हिन्दी") {
+    HomeView()
+        .modelContainer(for: BookmarkedArticle.self, inMemory: true)
+        .environment(\.locale, Locale(identifier: "hi"))   // 👈 forces Hindi
 }
