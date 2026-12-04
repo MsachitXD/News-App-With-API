@@ -31,9 +31,17 @@
 
 ## 📱 Screenshots
 
-| Home | Article | Hindi | Dark mode |
-|---|---|---|---|
-| <!-- ![Home](Screenshots/home.png) --> | <!-- ![Article](Screenshots/article.png) --> | <!-- ![Hindi](Screenshots/hindi.png) --> | <!-- ![Dark](Screenshots/dark.png) --> |
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/584eb07f-875f-492b-986e-71c9b7a92c96" width="230" alt="Home">
+  &nbsp;
+  <img src="https://github.com/user-attachments/assets/26956c53-0386-40b6-b8de-cec0d95f3694" width="230" alt="Article">
+  &nbsp;
+  <img src="https://github.com/user-attachments/assets/07f64253-8584-4ca2-8441-e82238df6254" width="230" alt="Hindi">
+</p>
+
+<p align="center">
+  <b>Home</b> &nbsp;•&nbsp; <b>Article</b> &nbsp;•&nbsp; <b>हिन्दी</b>
+</p>
 
 ## 🛠️ Tech stack
 
@@ -69,7 +77,7 @@ News App With API/
    git clone https://github.com/MsachitXD/News-App-With-API.git
    ```
 2. Get a free API key at [gnews.io](https://gnews.io).
-3. In the project root, create a file named `Secrets.xcconfig` with this line:
+3. Inside the `News App With API` folder (next to `Assets.xcassets`), create a file named `Secrets.xcconfig` with this line:
    ```
    GNEWS_API_KEY = your_key_here
    ```
